@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: internship-tracker-api
+  # Default: in-memory H2 (PostgreSQL mode) so the app runs with zero setup.
+  # Override with SPRING_DATASOURCE_URL / USERNAME / PASSWORD to use PostgreSQL (see docker-compose.yml).
+  datasource:
+    url: jdbc:h2:mem:tracker;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  jwt:
+    # Development-only default. Always set JWT_SECRET (Base64, >= 32 bytes) outside local development.
+    secret: ${JWT_SECRET:xeOJLcVKsP/LwvFsQoI6u8w5LaJBlDUM+SJDpa2oSr3DtsHLpdklUa9ojW0p+Pwn}
+    expiration: ${JWT_EXPIRATION:PT24H}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
