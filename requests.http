@@ -1,0 +1,64 @@
+### Try the API from IntelliJ IDEA / VS Code (REST Client extension).
+### Run the app first: ./gradlew bootRun
+
+### 1. Register (copy accessToken from the response into @token below)
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "demo@example.com",
+  "password": "password123",
+  "fullName": "Demo User"
+}
+
+###
+@token = paste-access-token-here
+
+### 2. Add a company
+POST http://localhost:8080/api/companies
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Acme Software",
+  "website": "https://acme.example.com",
+  "location": "İstanbul"
+}
+
+### 3. Create an application (use the company id from step 2)
+POST http://localhost:8080/api/applications
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "companyId": 1,
+  "jobTitle": "Backend Developer Intern",
+  "followUpDate": "2026-12-28",
+  "jobUrl": "https://acme.example.com/careers/123"
+}
+
+### 4. Move it to INTERVIEW
+PATCH http://localhost:8080/api/applications/1/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "INTERVIEW",
+  "note": "Technical interview next week"
+}
+
+### 5. Search
+GET http://localhost:8080/api/applications?q=backend&status=INTERVIEW&sort=appliedDate,desc
+Authorization: Bearer {{token}}
+
+### 6. History
+GET http://localhost:8080/api/applications/1/history
+Authorization: Bearer {{token}}
+
+### 7. Follow-ups due in the next 7 days
+GET http://localhost:8080/api/applications/follow-ups?days=7
+Authorization: Bearer {{token}}
+
+### 8. Stats
+GET http://localhost:8080/api/stats
+Authorization: Bearer {{token}}
